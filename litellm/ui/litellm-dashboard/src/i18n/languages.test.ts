@@ -32,8 +32,12 @@ describe("resolveLanguage with the browser's preferences", () => {
     expect(resolveLanguage("ja", both, ["zh-CN"])).toBe("ja");
   });
 
-  it("stays in English when the browser prefers languages without translations", () => {
-    expect(resolveLanguage(null, both, ["fr", "de-DE"])).toBe("en");
+  it("starts in Chinese when the browser prefers languages without translations", () => {
+    expect(resolveLanguage(null, both, ["fr", "de-DE"])).toBe("zh-CN");
+  });
+
+  it("stays in English when Chinese has no translations", () => {
+    expect(resolveLanguage(null, locales, ["fr", "de-DE"])).toBe("en");
   });
 });
 
@@ -41,6 +45,14 @@ describe("supportedLanguages", () => {
   it("puts English first, then every language with translations", () => {
     expect(supportedLanguages(locales)).toEqual(["en", "ja"]);
     expect(supportedLanguages(new Map())).toEqual(["en"]);
+  });
+
+  it("puts Chinese first when it has translations", () => {
+    expect(supportedLanguages(new Map([["zh-CN", async () => ({})], ["ja", async () => ({})]]))).toEqual([
+      "zh-CN",
+      "en",
+      "ja",
+    ]);
   });
 });
 

@@ -1,6 +1,6 @@
 import { getLocalStorageItem, setLocalStorageItem } from "@/utils/localStorageUtils";
 
-import { DEFAULT_LANGUAGE } from "./defaultLanguage";
+import { DEFAULT_LANGUAGE, INITIAL_LANGUAGE } from "./defaultLanguage";
 
 export type Messages = { readonly [key: string]: string | Messages };
 export type Locales = ReadonlyMap<string, () => Promise<Messages>>;
@@ -19,7 +19,9 @@ export const browserLanguageStore: LanguageStore = {
 
 export const resolveLanguage = (stored: string | null, locales: Locales, preferred: readonly string[] = []): string => {
   if (stored !== null && locales.has(stored)) return stored;
-  return preferred.find((language) => locales.has(language)) ?? DEFAULT_LANGUAGE;
+  const browserMatch = preferred.find((language) => locales.has(language));
+  if (browserMatch) return browserMatch;
+  return locales.has(INITIAL_LANGUAGE) ? INITIAL_LANGUAGE : DEFAULT_LANGUAGE;
 };
 
 export const browserLanguages = (): readonly string[] =>
@@ -27,7 +29,9 @@ export const browserLanguages = (): readonly string[] =>
     ? []
     : [...new Set([navigator.language, ...navigator.languages])].filter((language) => language !== "");
 
-export const supportedLanguages = (locales: Locales): readonly string[] => [DEFAULT_LANGUAGE, ...locales.keys()];
+export const supportedLanguages = (locales: Locales): readonly string[] => [
+  ...new Set([...(locales.has(INITIAL_LANGUAGE) ? [INITIAL_LANGUAGE] : []), DEFAULT_LANGUAGE, ...locales.keys()]),
+];
 
 const displayName = (language: string, displayLanguage: string): string =>
   new Intl.DisplayNames([displayLanguage], { type: "language" }).of(language) ?? language;
