@@ -7,6 +7,14 @@ const __dirname = path.dirname(__filename);
 
 const devProxyUrl = process.env.LENS_DEV_PROXY_URL;
 
+const devOrigins = [
+  "127.0.0.1",
+  ...(process.env.LENS_DEV_ORIGINS ?? "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+];
+
 const nextConfig = {
   ...(devProxyUrl
     ? {
@@ -44,6 +52,7 @@ const nextConfig = {
   assetPrefix: "/litellm-asset-prefix",
   trailingSlash: !devProxyUrl,
   skipTrailingSlashRedirect: Boolean(devProxyUrl),
+  allowedDevOrigins: devOrigins,
   turbopack: {
     // Must be absolute; "." is no longer allowed
     root: __dirname,
