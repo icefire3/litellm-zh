@@ -17,8 +17,15 @@ export const browserLanguageStore: LanguageStore = {
   write: (language) => setLocalStorageItem(LANGUAGE_STORAGE_KEY, language),
 };
 
-export const resolveLanguage = (stored: string | null, locales: Locales): string =>
-  stored !== null && locales.has(stored) ? stored : DEFAULT_LANGUAGE;
+export const resolveLanguage = (stored: string | null, locales: Locales, preferred: readonly string[] = []): string => {
+  if (stored !== null && locales.has(stored)) return stored;
+  return preferred.find((language) => locales.has(language)) ?? DEFAULT_LANGUAGE;
+};
+
+export const browserLanguages = (): readonly string[] =>
+  typeof navigator === "undefined"
+    ? []
+    : [...new Set([navigator.language, ...navigator.languages])].filter((language) => language !== "");
 
 export const supportedLanguages = (locales: Locales): readonly string[] => [DEFAULT_LANGUAGE, ...locales.keys()];
 

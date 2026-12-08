@@ -1,9 +1,8 @@
 import type { CSSProperties } from "react";
 
 const navButtonLook = [
-  "relative h-[34px] gap-2.5 px-2.5 py-0 text-[13px] font-medium text-sidebar-foreground/70 no-underline transition-colors",
-  "max-md:min-h-11 [&_svg]:size-[18px]",
-  "data-active:before:absolute data-active:before:inset-y-1.5 data-active:before:left-0 data-active:before:w-[3px] data-active:before:rounded-r-full data-active:before:bg-sidebar-primary",
+  "relative h-10 gap-2.5 rounded-sm px-3 py-0 text-sm font-normal text-sidebar-foreground/80 no-underline transition-colors",
+  "max-md:min-h-11 [&_svg]:size-4",
 ].join(" ");
 
 export const navMenuButtonClassName = [
@@ -24,4 +23,4 @@ export const shellSidebarClassName = "border-sidebar-border ease-in-out";
 
 export const sidebarProviderClassName = "[&_[data-slot=sidebar-gap]]:ease-in-out";
 
-export const sidebarWidthStyle = { "--sidebar-width": "280px", "--sidebar-width-icon": "72px" } as CSSProperties;
+export const sidebarWidthStyle = { "--sidebar-width": "220px", "--sidebar-width-icon": "48px" } as CSSProperties;

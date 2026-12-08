@@ -18,6 +18,25 @@ describe("resolveLanguage", () => {
   });
 });
 
+describe("resolveLanguage with the browser's preferences", () => {
+  const both: Locales = new Map([
+    ["ja", async () => ({})],
+    ["zh-CN", async () => ({})],
+  ]);
+
+  it("starts in the first browser language that has translations when nothing is stored", () => {
+    expect(resolveLanguage(null, both, ["fr", "zh-CN", "ja"])).toBe("zh-CN");
+  });
+
+  it("keeps the stored language when the browser asks for another one", () => {
+    expect(resolveLanguage("ja", both, ["zh-CN"])).toBe("ja");
+  });
+
+  it("stays in English when the browser prefers languages without translations", () => {
+    expect(resolveLanguage(null, both, ["fr", "de-DE"])).toBe("en");
+  });
+});
+
 describe("supportedLanguages", () => {
   it("puts English first, then every language with translations", () => {
     expect(supportedLanguages(locales)).toEqual(["en", "ja"]);

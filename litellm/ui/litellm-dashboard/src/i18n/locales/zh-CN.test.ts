@@ -35,6 +35,11 @@ describe("zh-CN locale", () => {
     expect(incompatible).toEqual([]);
   });
 
+  it("translates every English key, so no screen falls back to English", () => {
+    const translated = new Set(entries(zh).map(([key]) => key));
+    expect(entries(en).filter(([key]) => !translated.has(key))).toEqual([]);
+  });
+
   it("localizes the metadata export warning without losing the redaction caveat", () => {
     expect(zh.usage.export.modal.includeMetadata).toBe("包含密钥和用户元数据");
     expect(zh.usage.export.modal.includeMetadataNote).toContain("无法保证识别所有机密信息");

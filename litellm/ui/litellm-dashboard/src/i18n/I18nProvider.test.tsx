@@ -37,11 +37,16 @@ function AccountMenuLabels() {
   );
 }
 
-const renderGate = (stored: string | null, locales: Locales) => {
+const renderGate = (stored: string | null, locales: Locales, preferred: readonly string[] = []) => {
   const instance = createI18n();
   render(
     <I18nextProvider i18n={instance}>
-      <LanguageGate i18n={instance} locales={locales} store={{ read: () => stored, write: vi.fn() }}>
+      <LanguageGate
+        i18n={instance}
+        locales={locales}
+        store={{ read: () => stored, write: vi.fn() }}
+        preferred={preferred}
+      >
         <AccountMenuLabels />
       </LanguageGate>
     </I18nextProvider>,
@@ -70,6 +75,13 @@ describe("LanguageGate", () => {
     expect(screen.getByTestId("logout")).toHaveTextContent(en.shell.sidebarAccountMenu.logout);
     expect(load).not.toHaveBeenCalled();
     expect(document.documentElement.lang).toBe("en");
+  });
+
+  it("starts in the browser's language when the visitor has never chosen one", async () => {
+    renderGate(null, new Map([["ja", async () => japanese]]), ["ja-JP", "ja"]);
+
+    expect(await screen.findByTestId("logout")).toHaveTextContent(JAPANESE_LOGOUT);
+    expect(document.documentElement.lang).toBe("ja");
   });
 
   it("falls back to English when the translations fail to load", async () => {

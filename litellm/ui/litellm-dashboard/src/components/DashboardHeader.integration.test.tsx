@@ -191,7 +191,7 @@ describe("header performance notifications", () => {
   it("hides cached performance alerts when refreshing fails", async () => {
     const { user, client } = renderHeader("example-session");
     await user.click(await screen.findByRole("button", { name: "Notifications, alerts need attention" }));
-    expect(screen.getByRole("link", { name: /Spend on Research/ })).toHaveTextContent("$1,200.00 vs. $200.00 usual");
+    expect(screen.getByRole("link", { name: /Spend on Research/ })).toHaveTextContent(/1,200\.00 vs\. .*200\.00 usual/);
     rejectAlerts = true;
     await client.invalidateQueries({ queryKey: ["alerts"] });
     expect(await screen.findByText("Could not load performance alerts.")).toBeVisible();

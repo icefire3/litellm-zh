@@ -8,21 +8,22 @@ import LoadingScreen from "@/components/common_components/LoadingScreen";
 
 import i18n from "./i18n";
 import { DEFAULT_LANGUAGE } from "./defaultLanguage";
-import { browserLanguageStore, LanguageStore, Locales, LOCALES, resolveLanguage } from "./languages";
+import { browserLanguages, browserLanguageStore, LanguageStore, Locales, LOCALES, resolveLanguage } from "./languages";
 
 type LanguageGateProps = {
   i18n: I18n;
   locales: Locales;
   store: LanguageStore;
+  preferred?: readonly string[];
   children: React.ReactNode;
 };
 
 const neverChanges = () => () => undefined;
 
-export function LanguageGate({ i18n, locales, store, children }: LanguageGateProps) {
+export function LanguageGate({ i18n, locales, store, preferred = [], children }: LanguageGateProps) {
   const language = useSyncExternalStore(
     neverChanges,
-    () => resolveLanguage(store.read(), locales),
+    () => resolveLanguage(store.read(), locales, preferred),
     () => DEFAULT_LANGUAGE,
   );
   const [settled, setSettled] = useState(DEFAULT_LANGUAGE);
@@ -48,7 +49,7 @@ export function LanguageGate({ i18n, locales, store, children }: LanguageGatePro
 export default function I18nProvider({ children }: { children: React.ReactNode }) {
   return (
     <I18nextProvider i18n={i18n}>
-      <LanguageGate i18n={i18n} locales={LOCALES} store={browserLanguageStore}>
+      <LanguageGate i18n={i18n} locales={LOCALES} store={browserLanguageStore} preferred={browserLanguages()}>
         {children}
       </LanguageGate>
     </I18nextProvider>

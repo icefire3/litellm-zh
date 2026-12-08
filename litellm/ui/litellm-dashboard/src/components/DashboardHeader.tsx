@@ -40,7 +40,7 @@ export function DashboardHeader({
     window.location.href = `${getLoginUrl()}?worker=${encodeURIComponent(workerId)}`;
   };
   return (
-    <header className="@container h-14 shrink-0 border-b border-border bg-background px-3 sm:px-5">
+    <header className="@container h-15 shrink-0 border-b border-border bg-card px-3 sm:px-5">
       <div className="flex h-full items-center gap-3">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {navigationTrigger}
